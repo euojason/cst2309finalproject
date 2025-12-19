@@ -1,0 +1,203 @@
+<!--
+2. “Membership Registration” Page (Web Form + JavaScript Validation)
+
+This page must include a fully functional registration form with JavaScript validation.
+Your form should include fields such as:
+
+Full Name
+Email Address
+Phone Number
+Membership Type (select menu)
+Fitness Goals (textarea)
+Age
+Any two additional fields of your choice
+JavaScript Validation Requirements:
+You MUST use JavaScript to ensure that:
+
+All fields are filled out before submission
+Email is in a valid format
+Phone number follows a proper numbering pattern
+Age is a number within a reasonable range
+Any other checks you feel are helpful
+Your JavaScript must demonstrate:
+
+Variables
+Arrays (for example, storing membership types or validating multiple error messages)
+Functions (for validation tasks)
+Selection statements (if/else, switch)
+Loops (for or while)
+DOM access and modification (e.g., displaying error messages)
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sisyphus Gym</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js"></script>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button id="theme-toggle">Theme</button>
+        </div>
+        <div class="nav-right">
+            <a href="index.html">About Us</a>
+            <a href="membership.html">Membership Registration</a>
+            <a href="creative.html">Creativity Page</a>
+        </div>
+    </nav>
+
+    <!-- Slideshow Container -->
+    <div class="slideshow-container">
+        <!-- Slide 1: Images 1, 2, 3 -->
+        <div class="mySlides fade">
+            <div class="numbertext">1 / 4</div>
+            <img src="gym1.png" alt="Gym image 1">
+            <img src="gym2.png" alt="Gym image 2">
+            <img src="gym3.png" alt="Gym image 3">
+        </div>
+
+        <!-- Slide 2: Images 4, 5, 6 -->
+        <div class="mySlides fade">
+            <div class="numbertext">2 / 4</div>
+            <img src="gym2.png" alt="Gym image 4">
+            <img src="gym3.png" alt="Gym image 5">
+            <img src="gym4.png" alt="Gym image 6">
+        </div>
+
+        <!-- Slide 3: Images 1, 2, 3 (for continuous cycle) -->
+        <div class="mySlides fade">
+            <div class="numbertext">3 / 4</div>
+            <img src="gym3.png" alt="Gym image 1">
+            <img src="gym4.png" alt="Gym image 2">
+            <img src="gym5.png" alt="Gym image 3">
+        </div>
+
+        <!-- Slide 4: Images 4, 5, 6 (for continuous cycle) -->
+        <div class="mySlides fade">
+            <div class="numbertext">4 / 4</div>
+            <img src="gym6.png" alt="Gym image 4">
+            <img src="gym1.png" alt="Gym image 5">
+            <img src="gym2.png" alt="Gym image 6">
+        </div>
+    </div>
+
+    <!-- Simple Form Container -->
+    <main class="form-container">
+        <h1>Join Sisyphus Gym</h1>
+        <p>Start your endless fitness journey today!</p>
+
+        <form id="membership-form">
+            <!-- Personal Info -->
+            <div class="form-group">
+                <label for="full-name">Full Name *</label>
+                <input type="text" id="full-name" placeholder="Your name">
+                <div class="error" id="name-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" placeholder="you@example.com">
+                <div class="error" id="email-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone *</label>
+                <input type="tel" id="phone" placeholder="(123) 456-7890">
+                <div class="error" id="phone-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age *</label>
+                <input type="number" id="age" placeholder="16-100">
+                <div class="error" id="age-error"></div>
+            </div>
+
+            <!-- Additional Fields -->
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender">
+                    <option value="">Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="referral">How did you hear about us?</label>
+                <select id="referral">
+                    <option value="">Select</option>
+                    <option value="friend">Friend</option>
+                    <option value="online">Online Ad</option>
+                    <option value="walkby">Walked By</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <!-- Membership Type -->
+            <div class="form-group">
+                <label for="membership">Membership Type *</label>
+                <select id="membership">
+                    <option value="">Select</option>
+                    <option value="basic">Basic - $30/month</option>
+                    <option value="premium">Premium - $50/month</option>
+                    <option value="student">Student - $20/month</option>
+                </select>
+                <div class="error" id="membership-error"></div>
+            </div>
+
+            <!-- Fitness Goals -->
+            <div class="form-group">
+                <label for="goals">Fitness Goals *</label>
+                <textarea id="goals" placeholder="What are your fitness goals?" rows="3"></textarea>
+                <div class="error" id="goals-error"></div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" id="submit-btn">Submit Application</button>
+            <button type="reset" id="reset-btn">Reset Form</button>
+
+            <div id="message"></div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sisyphus Gym</h3>
+                <p>Where every workout feels like pushing a boulder uphill...</p>
+                <p>...and then watching it roll back down so you can do it again!</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p>Address: 123 Eternal Ascent Hill, Boulder, CO 80301</p>
+                <p>Phone: 1-800-ROLL-AGAIN (1-800-765-5244)</p>
+                <p>Email: uphill@sisyphusgym.com</p>
+                <p>Emergency: Press the "I Give Up" button (spoiler: it doesn't work)</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Operating Hours</h3>
+                <p>Monday - Sunday: 24/7/365</p>
+                <p>Sunrise: Perfect time to start pushing</p>
+                <p>Sunset: Keep pushing, you're almost there</p>
+                <p>Rest Days: February 30th</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Sisyphus Gym. All gains are temporary, just like happiness.</p>
+            <p>Disclaimer: We are not responsible for existential crises induced by repetitive workouts.</p>
+            <p>Proud sponsor of the "Almost There" Athletic Association</p>
+        </div>
+    </footer>
+</body>
+
+</html>

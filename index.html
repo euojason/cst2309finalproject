@@ -1,0 +1,255 @@
+<!--
+Final Project: A Gym Website
+
+index.html (about page)
+membership.html (member registration page)
+creative.html (to be determined)
+
+Project Requirements
+
+1. Website Theme
+
+Your website will represent a fictional gym or fitness center. 
+You may choose any style, color scheme, or branding you prefer, 
+but the site should be visually consistent and user-friendly.
+
+Required Pages (3 Total)
+
+1. “About Us” Page
+
+This page should:
+
+Introduce the gym (mission, values, programs, staff, photos, etc.)
+Use appropriate HTML structure (headings, paragraphs, images, lists, etc.)
+Include a well-styled layout using CSS
+Be visually appealing and easy to navigate
+
+===============================================================================
+
+General Requirements
+
+HTML Requirements:
+
+Proper semantic structure
+At least one navigation bar linking all three pages
+Proper use of images, lists, and headings
+Clear and readable organization
+CSS Requirements:
+
+Custom styling using an external CSS file
+Consistent color scheme and typography
+Use of box model properties, margins, paddings, borders
+Responsive layout is encouraged
+JavaScript Requirements:
+
+Across the website you must demonstrate:
+
+Variables
+Arrays
+Functions
+Selection statements (if/else or switch)
+Loops (for or while)
+DOM manipulation
+Event handling
+JavaScript must be written in an external .js file.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sisyphus Gym</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js"></script>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button id="theme-toggle">Theme</button>
+        </div>
+        <div class="nav-right">
+            <a href="index.html">About Us</a>
+            <a href="membership.html">Membership Registration</a>
+            <a href="creative.html">Creativity Page</a>
+        </div>
+    </nav>
+
+    <!-- Slideshow Container -->
+    <div class="slideshow-container">
+        <!-- Slide 1: Images 1, 2, 3 -->
+        <div class="mySlides fade">
+            <div class="numbertext">1 / 4</div>
+            <img src="gym1.png" alt="Gym image 1">
+            <img src="gym2.png" alt="Gym image 2">
+            <img src="gym3.png" alt="Gym image 3">
+        </div>
+
+        <!-- Slide 2: Images 4, 5, 6 -->
+        <div class="mySlides fade">
+            <div class="numbertext">2 / 4</div>
+            <img src="gym2.png" alt="Gym image 4">
+            <img src="gym3.png" alt="Gym image 5">
+            <img src="gym4.png" alt="Gym image 6">
+        </div>
+
+        <!-- Slide 3: Images 1, 2, 3 (for continuous cycle) -->
+        <div class="mySlides fade">
+            <div class="numbertext">3 / 4</div>
+            <img src="gym3.png" alt="Gym image 1">
+            <img src="gym4.png" alt="Gym image 2">
+            <img src="gym5.png" alt="Gym image 3">
+        </div>
+
+        <!-- Slide 4: Images 4, 5, 6 (for continuous cycle) -->
+        <div class="mySlides fade">
+            <div class="numbertext">4 / 4</div>
+            <img src="gym6.png" alt="Gym image 4">
+            <img src="gym1.png" alt="Gym image 5">
+            <img src="gym2.png" alt="Gym image 6">
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Gym Name Header -->
+        <header class="gym-header">
+            <h1>Sisyphus Gym</h1>
+            <p class="gym-tagline">Where every workout feels like pushing a boulder uphill... and then watching it roll
+                back down so you can do it again!</p>
+        </header>
+
+        <!-- Quadrants Grid -->
+        <div class="quadrants-grid">
+            <!-- Top Left: Locations -->
+            <div class="quadrant locations-quadrant">
+                <h2><i class="fas fa-map-marker-alt quadrant-icon"></i> Our Locations</h2>
+                <div class="location-list">
+                    <div class="location-item">
+                        <h3>Boulder Peak</h3>
+                        <p>123 Eternal Ascent Hill</p>
+                        <p>Boulder, CO 80301</p>
+                        <p class="location-feature">Features: 24/7 boulder pushing</p>
+                    </div>
+                    <div class="location-item">
+                        <h3>Uphill Battle</h3>
+                        <p>456 Sisyphus Street</p>
+                        <p>Denver, CO 80202</p>
+                        <p class="location-feature">Features: Infinite treadmill inclines</p>
+                    </div>
+                    <div class="location-item">
+                        <h3>The Grindstone</h3>
+                        <p>789 Repetition Road</p>
+                        <p>Colorado Springs, CO 80903</p>
+                        <p class="location-feature">Features: Daily rolling competitions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Right: Mission Statement -->
+            <div class="quadrant mission-quadrant">
+                <h2><i class="fas fa-bullseye quadrant-icon"></i> Our Mission</h2>
+                <div class="mission-content">
+                    <p>At Sisyphus Gym, our mission is to provide an endlessly challenging workout experience that
+                        teaches the true meaning of perseverance. We believe that true fitness isn't about reaching a
+                        destination—it's about embracing the journey, even when that journey involves pushing a
+                        metaphorical boulder up a hill only to watch it roll back down.</p>
+                    <div class="mission-highlight">
+                        <p><strong>Why push a boulder?</strong></p>
+                        <p>Because at the end of the day, we're all just Sisyphus in sweatpants.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Left: Values -->
+            <div class="quadrant values-quadrant">
+                <h2><i class="fas fa-heart quadrant-icon"></i> Our Values</h2>
+                <div class="values-list">
+                    <div class="value-item">
+                        <h3>Perseverance</h3>
+                        <p>We believe in trying again, and again, and again... you get the idea.</p>
+                    </div>
+                    <div class="value-item">
+                        <h3>Infinite Improvement</h3>
+                        <p>Like our namesake, we're committed to the eternal pursuit of progress.</p>
+                    </div>
+                    <div class="value-item">
+                        <h3>Embrace the Struggle</h3>
+                        <p>The burn you feel today is tomorrow's "I almost made it" story.</p>
+                    </div>
+                    <div class="value-item">
+                        <h3>No Finish Lines</h3>
+                        <p>Why set goals when you can enjoy the perpetual journey?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Right: Hours -->
+            <div class="quadrant hours-quadrant">
+                <h2><i class="fas fa-clock quadrant-icon"></i> Operating Hours</h2>
+                <div class="hours-content">
+                    <div class="hours-section">
+                        <h3>Regular Hours</h3>
+                        <p><strong>Monday - Sunday:</strong> 24/7/365</p>
+                        <p class="hours-note">Because giving up is not in our vocabulary</p>
+                    </div>
+
+                    <div class="hours-section">
+                        <h3>Special Hours</h3>
+                        <p><strong>Sunrise:</strong> Perfect time to start pushing</p>
+                        <p><strong>Sunset:</strong> Keep pushing, you're almost there</p>
+                        <p><strong>Midnight:</strong> The boulder doesn't sleep, neither should you</p>
+                    </div>
+
+                    <div class="hours-section">
+                        <h3>Rest Days</h3>
+                        <p><strong>February 30th:</strong> Annual rest day (if it exists)</p>
+                        <p><strong>Leap Day:</strong> Double the pushing, double the fun!</p>
+                    </div>
+
+                    <div class="hours-reminder">
+                        <p><strong>Remember:</strong> If the door seems stuck, just push harder. It's probably a
+                            metaphor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sisyphus Gym</h3>
+                <p>Where every workout feels like pushing a boulder uphill...</p>
+                <p>...and then watching it roll back down so you can do it again!</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p>Address: 123 Eternal Ascent Hill, Boulder, CO 80301</p>
+                <p>Phone: 1-800-ROLL-AGAIN (1-800-765-5244)</p>
+                <p>Email: uphill@sisyphusgym.com</p>
+                <p>Emergency: Press the "I Give Up" button (spoiler: it doesn't work)</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Operating Hours</h3>
+                <p>Monday - Sunday: 24/7/365</p>
+                <p>Sunrise: Perfect time to start pushing</p>
+                <p>Sunset: Keep pushing, you're almost there</p>
+                <p>Rest Days: February 30th</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Sisyphus Gym. All gains are temporary, just like happiness.</p>
+            <p>Disclaimer: We are not responsible for existential crises induced by repetitive workouts.</p>
+            <p>Proud sponsor of the "Almost There" Athletic Association</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

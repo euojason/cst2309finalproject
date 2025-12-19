@@ -1,0 +1,699 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+    padding-top: 60px;
+}
+
+body.light-theme {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+body.dark-theme {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.nav-left {/*push toggle left*/}
+
+.nav-right {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-right a{
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+.nav-right a:hover {
+    color: #ddd;
+}
+
+.nav-right a.active {
+    font-weight: bold;
+    border-bottom: 2px solid #fff;
+}
+
+#theme-toggle {
+    background: none;
+    border: 1px solid white;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.container h1 {
+    margin-bottom: 20px;
+}
+
+.container p {
+    line-height: 1.5;
+}
+
+.footer {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 30px 20px;
+    margin-top: 50px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-section h3 {
+    color: #ff6b35;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.footer-section p {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.footer-section a {
+    color: #ffd166;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+    }  
+}
+
+/* Slideshow styles */
+.slideshow-container {
+    max-width: 100%;
+    position: relative;
+    margin: auto;
+    height: 200px;
+    overflow: hidden;
+    z-index: 500;
+}
+
+/* Each slide will now contain 3 images */
+.mySlides {
+    display: none;
+    height: 200px;
+    display: flex; /* Use flexbox to arrange 3 images side by side */
+    gap: 5px; /* Small gap between images */
+}
+
+/* Images inside slideshow - each takes 1/3 of the width */
+.mySlides img {
+    width: calc(33.33% - 3.33px); /* Account for the gap */
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Number text (1/6 etc) */
+.numbertext {
+    color: #f2f2f2;
+    font-size: 12px;
+    padding: 8px 12px;
+    position: absolute;
+    top: 0;
+    background-color: rgba(0,0,0,0.5);
+    border-radius: 0 0 3px 0;
+    z-index: 501;
+}
+
+/* Fading animation */
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from {opacity: .4}
+    to {opacity: 1}
+}
+
+/* Adjust body padding for navbar and slideshow */
+body {
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Main Container */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Gym Header */
+.gym-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ff6b35;
+}
+
+.gym-header h1 {
+    font-size: 3.5rem;
+    color: #ff6b35;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.gym-tagline {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+body.dark-theme .gym-tagline {
+    color: #ccc;
+}
+
+/* Quadrants Grid */
+.quadrants-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 25px;
+    height: 600px; /* Fixed height for equal quadrants */
+}
+
+.quadrant {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow-y: auto; /* Allow scrolling if content overflows */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid transparent;
+}
+
+body.dark-theme .quadrant {
+    background: #1e1e1e;
+    color: #f0f0f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.quadrant:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+body.dark-theme .quadrant:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Quadrant Headers */
+.quadrant h2 {
+    color: #ff6b35;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+}
+
+body.dark-theme .quadrant h2 {
+    border-bottom: 1px solid #444;
+}
+
+.quadrant-icon {
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+
+/* Specific Quadrant Styles */
+.locations-quadrant {
+    border-color: #ff6b35;
+}
+
+.mission-quadrant {
+    border-color: #ff6b35;
+}
+
+.values-quadrant {
+    border-color: #ff6b35;
+}
+
+.hours-quadrant {
+    border-color: #ff6b35;
+}
+
+/* Location Quadrant */
+.location-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.location-item {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ff6b35;
+}
+
+body.dark-theme .location-item {
+    background: #252525;
+}
+
+.location-item h3 {
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+}
+
+body.dark-theme .location-item h3 {
+    color: #f0f0f0;
+}
+
+.location-item p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.location-feature {
+    font-weight: bold;
+    color: #ff6b35;
+    margin-top: 10px !important;
+}
+
+/* Mission Quadrant */
+.mission-content p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.mission-highlight {
+    background: #fff9e6;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border-left: 4px solid #ff6b35;
+}
+
+body.dark-theme .mission-highlight {
+    background: #2a2a1e;
+}
+
+.mission-highlight p {
+    margin-bottom: 10px;
+}
+
+/* Values Quadrant */
+.values-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.value-item {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ff6b35;
+}
+
+body.dark-theme .value-item {
+    background: #252525;
+}
+
+.value-item h3 {
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+}
+
+/* Hours Quadrant */
+.hours-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hours-section {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+body.dark-theme .hours-section {
+    border-bottom: 1px solid #444;
+}
+
+.hours-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.hours-section h3 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.hours-section p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.hours-note {
+    font-style: italic;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+body.dark-theme .hours-note {
+    color: #aaa;
+}
+
+.hours-reminder {
+    background: #e6f7ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border-left: 4px solid #333;
+}
+
+body.dark-theme .hours-reminder {
+    background: #1e2a2e;
+}
+
+.hours-reminder p {
+    margin: 0;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .quadrants-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        height: auto;
+        gap: 20px;
+    }
+    
+    .quadrant {
+        min-height: 300px;
+    }
+    
+    .gym-header h1 {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .gym-header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .gym-tagline {
+        font-size: 1rem;
+    }
+    
+    .quadrant {
+        padding: 20px;
+    }
+    
+    .quadrant h2 {
+        font-size: 1.5rem;
+    }
+}
+
+body.light-theme {
+    background-color: #f5f5f5;
+    color: #333;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 107, 53, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(78, 205, 196, 0.05) 0%, transparent 20%);
+}
+
+body.dark-theme {
+    background-color: #121212;
+    color: #ffffff;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 107, 53, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(78, 205, 196, 0.05) 0%, transparent 20%);
+}
+
+/* Simple Form Container */
+.form-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border: 3px solid #ff6b35;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+body.dark-theme .form-container {
+    background: #1e1e1e;
+    color: #fff;
+    border-color: #ff8e53;
+}
+
+.form-container h1 {
+    color: #ff6b35;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.form-container p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+body.dark-theme .form-container p {
+    color: #ccc;
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+body.dark-theme .form-group label {
+    color: #fff;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+body.dark-theme .form-group input,
+body.dark-theme .form-group select,
+body.dark-theme .form-group textarea {
+    background: #333;
+    border-color: #555;
+    color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ff6b35;
+}
+
+/* Error Messages */
+.error {
+    color: #ff3333;
+    font-size: 14px;
+    margin-top: 5px;
+    min-height: 20px;
+}
+
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+    border-color: #ff3333;
+}
+
+/* Buttons */
+button[type="submit"],
+button[type="reset"] {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 10px;
+    margin-top: 10px;
+    transition: all 0.3s;
+}
+
+button[type="submit"] {
+    background: #ff6b35;
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background: #ff8e53;
+    transform: translateY(-2px);
+}
+
+button[type="reset"] {
+    background: #ddd;
+    color: #333;
+}
+
+body.dark-theme button[type="reset"] {
+    background: #444;
+    color: #fff;
+}
+
+button[type="reset"]:hover {
+    background: #ccc;
+}
+
+body.dark-theme button[type="reset"]:hover {
+    background: #555;
+}
+
+/* Message Box */
+#message {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 5px;
+    display: none;
+}
+
+#message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    display: block;
+}
+
+body.dark-theme #message.success {
+    background: #1e3a2e;
+    color: #c8e6c9;
+}
+
+#message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    display: block;
+}
+
+/* Add this to your existing styles.css */
+.form-group input.error-input,
+.form-group select.error-input,
+.form-group textarea.error-input {
+    border-color: #ff3333 !important;
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 20px;
+    display: block;
+}
+
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 20px;
+    display: block;
+}
+
+body.dark-theme .error-message {
+    background: #2c0b0e;
+    color: #f8d7da;
+    border-color: #842029;
+}
+
+body.dark-theme .success-message {
+    background: #0f5132;
+    color: #d1e7dd;
+    border-color: #0c4128;
+}
